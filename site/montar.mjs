@@ -328,7 +328,7 @@ function servico(s) {
 
   return cabeca(p, { titulo: s.titulo, descricao: s.descricao, url: `/${s.slug}/`, classe: 'sv', preload, schemas: [servicoLd, trilhaLd, faqLd] })
     + topo(p, s.id) + `<main id="conteudo">
-<section class="entrada" aria-labelledby="t-entrada" style="--pos: ${s.foto.pos}">
+<section class="entrada${s.foto.baixo ? ' foto-baixo' : ''}" aria-labelledby="t-entrada" style="--pos: ${s.foto.pos}">
   <picture class="entrada-foto">
     <img src="${p}img/${s.foto.img}.webp"${grandes ? ` srcset="${fotoSet}" sizes="(min-width: 62rem) 50vw, 100vw"` : ''} width="1000" height="1250" alt="${s.foto.alt}" fetchpriority="high">
   </picture>
