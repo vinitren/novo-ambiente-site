@@ -228,8 +228,10 @@ function home() {
   if (!vidrosP.test(corpo) || !corpo.includes('<section class="secao b-passos"')) throw new Error('home: o corpo mudou, conferir os encaixes de 17/11');
   const corpoNovo = corpo.replace(vidrosP, `$1${INTRO_VIDROS}$2`).replace('<section class="secao b-passos"', `${elogios()}<section class="secao b-passos"`);
   return cabeca(p, {
-    titulo: 'Limpeza de Vidros em Curitiba e Região | Novo Ambiente Service',
-    descricao: 'Limpeza de vidros em Curitiba: vidros em altura com rapel, fachadas de vidro, vitrines, sacadas e pós-obra. Também fachada, placa solar e piso. Orçamento pelo WhatsApp.',
+    /* 30/11, decisão do Vinicius: a home é a página da empresa e deixa "limpeza de vidros curitiba" só para a
+       página de vidros (antes as duas disputavam a mesma busca). Muda só o que o Google mostra */
+    titulo: 'Limpeza de vidros, fachada, placa solar e piso em Curitiba | Novo Ambiente Service',
+    descricao: 'Limpeza de vidros em altura, fachadas, placa solar e piso em Curitiba e Região Metropolitana, com profissionais NR-35. Orçamento pelo WhatsApp.',
     url: '/', classe: 'eb-painel-home sv-home', preload,
   }) + topo(p, 'inicio') + `<main id="conteudo">
 ${entradaHome(p)}
