@@ -15,6 +15,18 @@ const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = join(aqui, '..');
 const DOMINIO = 'https://novoambienteservice.com.br';
 const PRODUCAO = process.argv.includes('--producao');
+/* 30/11: --teste é a versão do ar (301, sitemap, sem a linha de prévia) com o Tag Manager de quem roda os anúncios
+   deles, mas com noindex e uma trava (CSP) que deixa o GTM carregar e montar a bolinha sem mandar nada pro Google
+   Ads, Meta, GA4 nem pra planilha. Serve pra testar no endereço de teste sem criar conversão falsa na conta deles */
+const TESTE = process.argv.includes('--teste');
+const VERSAO_AR = PRODUCAO || TESTE;
+/* o mesmo contêiner do site antigo (lido em 30/11): conversão do Google Ads e Lead do Meta no clique de qualquer link
+   com 5541997799646, a bolinha de WhatsApp com a janelinha que manda o lead pra planilha, GA4. Plano em
+   trentini/clientes/Novo-Ambiente-Service/historico/2026-11-30-plano-da-troca.md */
+const GTM = 'GTM-NNCBMTPL';
+const gtmCabeca = `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>\n`;
+const gtmCorpo = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n`;
+const trava = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://d3eq1zq78ux3cv.cloudfront.net; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'none'">\n`;
 
 /* ícones que só as páginas novas usam */
 const iconesSite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -50,7 +62,7 @@ function cabeca(p, { titulo, descricao, url, classe, preload, schemas = [] }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${PRODUCAO ? '' : '<meta name="robots" content="noindex, nofollow">\n'}<title>${titulo}</title>
+${TESTE ? trava : ''}${VERSAO_AR ? gtmCabeca : ''}${PRODUCAO ? '' : '<meta name="robots" content="noindex, nofollow">\n'}<title>${titulo}</title>
 <meta name="description" content="${descricao}">
 <link rel="canonical" href="${DOMINIO}${url}">
 <meta property="og:type" content="website">
@@ -71,7 +83,7 @@ ${preload}
 ${[ld(EMPRESA), ...schemas.map(ld)].join('\n')}
 </head>
 <body>
-${icones}
+${VERSAO_AR ? gtmCorpo : ''}${icones}
 ${iconesNovos}
 ${iconesSite}
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -118,7 +130,7 @@ const rodape = (p) => `<footer class="rodape" id="contato">
       <li><a href="mailto:contato@novoambienteservice.com.br">contato@novoambienteservice.com.br</a></li>
       <li><a href="https://www.instagram.com/novoambienteservice/" ${ext}>@novoambienteservice</a></li>
     </ul>
-    ${PRODUCAO ? '' : '<p class="previa">Prévia do site, feita pela Trentini Digital. Fotos ilustrativas.</p>'}
+    ${VERSAO_AR ? '' : '<p class="previa">Prévia do site, feita pela Trentini Digital. Fotos ilustrativas.</p>'}
   </div>
 </footer>
 `;
@@ -502,10 +514,10 @@ function montar(destino, producao) {
 function readFileSyncUtf(f) { return readFileSync(f, 'utf8'); }
 
 const dist = join(raiz, 'dist');
-montar(dist, PRODUCAO);
-console.log('Site montado em', dist, PRODUCAO ? '(produção)' : '(prévia, noindex)');
+montar(dist, VERSAO_AR);
+console.log('Site montado em', dist, PRODUCAO ? '(produção, com o GTM deles)' : TESTE ? '(teste: versão do ar com o GTM travado e noindex)' : '(prévia, noindex)');
 if (process.argv.includes('--aprovar')) {
-  if (PRODUCAO) throw new Error('--aprovar é sempre prévia: rode sem --producao');
+  if (VERSAO_AR) throw new Error('--aprovar é sempre prévia: rode sem --producao e sem --teste (o GTM deles não vai pra prévia)');
   /* --pasta=site-v2 monta uma prévia separada para o Vinicius ver antes de trocar o link que o cliente tem */
   const pasta = (process.argv.find((a) => a.startsWith('--pasta=')) || '--pasta=site').slice(8);
   const destino = join(raiz, '..', 'aprovar', 'public', 'novo-ambiente', pasta);
