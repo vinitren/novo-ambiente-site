@@ -1,0 +1,102 @@
+/* Kit do Instagram (30/11/2026): as cores, letras e ícones do site, em 1080×1350 */
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; src: url("../fonts/instrument-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400 600; src: url("../fonts/source-serif-4-latin.woff2") format("woff2"); }
+
+:root {
+  --marinho: #08192a; --marinho-2: #0d2438; --marinho-3: #020b14; --off: #f4f8fa; --bege: #d8e6ef;
+  --azul: #0095da; --azul-texto: #006596; --azul-claro: #8cc3e6; --texto: #0b1d2e; --texto-2: #4a5866;
+  --claro-2: rgba(244, 248, 250, .82);
+  --sans: "Instrument Sans", system-ui, sans-serif; --serif: "Source Serif 4", Georgia, serif;
+  --m: 76px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #222; display: grid; gap: 40px; padding: 40px; justify-content: center; }
+.sprite, body > svg { display: none; }
+
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--marinho); color: var(--off);
+  font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+em { font-family: var(--serif); font-style: normal; font-weight: 400; }
+h1 em, h2 em { display: block; }
+.ico { width: 1em; height: 1em; fill: none; stroke: currentColor; }
+
+/* topo: a logo e a página do carrossel */
+.marca { position: absolute; inset: var(--m) var(--m) auto; display: flex; justify-content: space-between; align-items: flex-start; z-index: 3; }
+.marca img { height: 118px; filter: drop-shadow(0 2px 14px rgba(2, 11, 20, .45)); }
+.pag { font: 500 24px/1 var(--sans); letter-spacing: .08em; padding: 14px 20px; border-radius: 999px; background: rgba(2, 11, 20, .5);
+  box-shadow: inset 0 0 0 1px rgba(244, 248, 250, .25); }
+
+/* foto e véu */
+.foto { position: absolute; inset: 0; }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto.alta { bottom: 470px; }
+.veu { position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgba(2, 11, 20, .62) 0%, rgba(2, 11, 20, 0) 22%),
+  linear-gradient(0deg, var(--marinho) 0%, rgba(8, 25, 42, .92) 30%, rgba(8, 25, 42, 0) 62%); }
+.veu.curto { background:
+  linear-gradient(180deg, rgba(2, 11, 20, .6) 0%, rgba(2, 11, 20, 0) 20%),
+  linear-gradient(0deg, var(--marinho) 0%, var(--marinho) 34.8%, rgba(8, 25, 42, 0) 52%); }
+.veu.forte { background: linear-gradient(0deg, var(--marinho) 0%, rgba(8, 25, 42, .9) 45%, rgba(8, 25, 42, .55) 100%); }
+
+/* capa */
+.texto { position: absolute; inset: auto var(--m) 150px; z-index: 2; }
+.kicker { display: flex; align-items: center; gap: 18px; font: 600 25px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--azul-claro); }
+.kicker::before { content: ""; width: 44px; height: 3px; background: var(--azul); }
+h1 { margin-top: 28px; font: 500 112px/1 var(--sans); letter-spacing: -.025em; }
+h1 em { margin-top: 6px; }
+.sub { margin-top: 32px; max-width: 880px; font: 400 35px/1.38 var(--sans); color: var(--claro-2); }
+.arraste { position: absolute; right: var(--m); bottom: 70px; display: flex; align-items: center; gap: 14px; z-index: 2;
+  font: 500 24px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--claro-2); }
+.arraste .ico { width: 30px; height: 30px; color: var(--azul); }
+
+/* serviço: foto em cima, painel embaixo */
+.painel { position: absolute; inset: auto var(--m) 84px; z-index: 2; }
+.num { display: block; font: 400 34px/1 var(--serif); color: var(--azul); letter-spacing: .04em; }
+.painel h2 { margin-top: 18px; font: 500 76px/1.02 var(--sans); letter-spacing: -.02em; }
+.painel p { margin-top: 22px; font: 400 32px/1.4 var(--sans); color: var(--claro-2); }
+.painel .tags { margin-top: 26px; font: 500 24px/1.5 var(--sans); letter-spacing: .04em; color: var(--azul-claro); }
+
+/* fundo de estampa do uniforme */
+.estampa { position: absolute; inset: 0; background:
+  linear-gradient(160deg, rgba(8, 25, 42, .86), rgba(2, 11, 20, .95)), url("../img/estampa-uniforme-1600.webp") center / cover; }
+.item { position: absolute; inset: auto var(--m) 120px; z-index: 2; }
+.ico.grande { width: 120px; height: 120px; color: var(--azul); stroke-width: 1.3; }
+.item .selo { margin-top: 44px; max-width: none; font: 600 150px/.9 var(--sans); letter-spacing: -.04em; color: var(--off); }
+.item h2 { margin-top: 34px; font: 400 56px/1.12 var(--serif); color: var(--azul-claro); }
+.item p { margin-top: 26px; max-width: 900px; font: 400 35px/1.42 var(--sans); color: var(--claro-2); }
+.item .nota { margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(244, 248, 250, .2); font-size: 27px; color: rgba(244, 248, 250, .64); }
+
+/* listas */
+.lista { position: absolute; inset: 250px var(--m) 90px; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+.lista h2 { margin-top: 26px; font: 500 76px/1.04 var(--sans); letter-spacing: -.02em; }
+.lista ol, .lista ul { list-style: none; margin-top: 56px; display: grid; gap: 40px; }
+.lista li { display: grid; grid-template-columns: 92px 1fr; gap: 30px; align-items: start; }
+.bola { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--azul); color: #fff; font: 400 46px/1 var(--serif); }
+.lista h3 { font: 600 40px/1.15 var(--sans); }
+.lista li p { margin-top: 10px; font: 400 30px/1.4 var(--sans); color: var(--claro-2); }
+
+.slide:has(.clara) { background: var(--off); color: var(--texto); }
+.slide:has(.clara) .pag { background: rgba(8, 25, 42, .06); box-shadow: inset 0 0 0 1px rgba(8, 25, 42, .16); color: var(--marinho); }
+.slide:has(.clara) .marca img { filter: none; }
+.clara .kicker { color: var(--azul-texto); }
+.clara ul { gap: 34px; }
+.clara li { grid-template-columns: 76px 1fr; }
+.clara li .ico { width: 76px; height: 76px; padding: 16px; border-radius: 22px; background: #e2eef6; color: var(--azul-texto); stroke-width: 1.6; }
+.clara li p { color: var(--texto-2); }
+.clara h3 { color: var(--marinho); }
+
+.estrelas { margin-top: 22px; font-size: 40px; letter-spacing: .12em; color: #f2b01e; }
+.elogios { margin-top: 40px; display: grid; gap: 26px; }
+.elogios blockquote { padding: 34px 38px; border-radius: 28px; background: #fff; box-shadow: 0 1px 0 rgba(8, 25, 42, .08), 0 18px 40px -24px rgba(8, 25, 42, .35); }
+.elogios p { font: 400 33px/1.38 var(--serif); color: var(--texto); }
+.elogios cite { display: block; margin-top: 16px; font: 600 23px/1 var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--azul-texto); }
+.fonte { margin-top: 30px; font: 400 23px/1.3 var(--sans); color: var(--texto-2); }
+
+/* fecho */
+.t-fecho .texto { bottom: 96px; }
+h2.grande { font: 500 100px/1.02 var(--sans); letter-spacing: -.025em; }
+.cta { margin-top: 50px; display: flex; align-items: center; gap: 28px; padding: 30px 40px; border-radius: 28px; background: var(--azul-texto);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .6); width: fit-content; }
+.ico.wa { width: 78px; height: 78px; fill: #fff; stroke: none; }
+.cta-r { font: 500 26px/1.2 var(--sans); letter-spacing: .04em; color: rgba(255, 255, 255, .86); }
+.cta-n { margin-top: 6px; font: 600 54px/1 var(--sans); letter-spacing: .01em; color: #fff; }
+.site { margin-top: 30px; font: 500 28px/1 var(--sans); letter-spacing: .04em; color: var(--azul-claro); }
