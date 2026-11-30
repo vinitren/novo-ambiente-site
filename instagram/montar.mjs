@@ -43,7 +43,7 @@ const tipos = {
     <div class="painel"><span class="num">${s.num}</span><h2>${s.h}</h2><p>${s.p}</p><p class="tags">${s.tags}</p></div>`,
 
   item: (s) => `<div class="estampa"></div>
-    <div class="item">${s.ico ? ico(s.ico, 'ico grande') : ''}<p class="selo">${s.selo}</p><h2>${s.h}</h2><p>${s.p}</p>${s.nota ? `<p class="nota">${s.nota}</p>` : ''}</div>`,
+    <div class="item">${s.ico ? ico(s.ico, 'ico grande') : ''}<p class="selo${s.medio ? ' medio' : ''}">${s.selo}</p><h2>${s.h}</h2><p>${s.p}</p>${s.defs ? `<dl class="defs">${s.defs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}${s.nota ? `<p class="nota">${s.nota}</p>` : ''}</div>`,
 
   passos: (s) => `<div class="estampa"></div>
     <div class="lista"><p class="kicker">${s.kicker}</p><h2>${s.h}</h2><ol>${s.itens.map((i, k) => `<li><span class="bola">${k + 1}</span><div><h3>${i.h}</h3><p>${i.p}</p></div></li>`).join('')}</ol></div>`,

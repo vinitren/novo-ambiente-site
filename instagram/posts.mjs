@@ -1,42 +1,45 @@
-// Os 3 posts fixados do kit do Instagram (30/11/2026). Voz da empresa ("nós"), sem travessão, "para" e não "pra".
-// Tudo o que é afirmado aqui já está no site (site/paginas.mjs): serviços, NR-35, IRATA, PGR/PCMSO/LTCAT,
-// pagamento, nota fiscal, fim de semana, limpeza periódica e os elogios reais do Google.
+// Os 3 posts fixados do kit do Instagram (30/11/2026). Voz da empresa ("nós"), tom formal (post de cliente:
+// sem "a gente", sem "pra"), sem travessão. Tudo o que é afirmado sobre a empresa já está no site
+// (site/paginas.mjs): serviços, NR-35, IRATA, PGR/PCMSO/LTCAT, pagamento, nota fiscal, fim de semana,
+// limpeza periódica, visita técnica e os elogios reais do Google. O que explica as normas e as siglas é
+// informação geral, não promessa da empresa.
+// Revisão de 30/11 (pedido do Vinicius): tom mais formal, mais informação nos slides de segurança e no FAQ.
 
 export const POSTS = [
   {
     id: 'p1-o-que-limpamos', pasta: '01 O que limpamos', titulo: 'O que limpamos',
     slides: [
-      { tipo: 'capa', foto: 'servico-altura', pos: '50% 40%', kicker: 'Curitiba e Região',
+      { tipo: 'capa', foto: 'servico-altura', pos: '50% 40%', kicker: 'Curitiba e Região Metropolitana',
         h: 'Do térreo <em>às grandes alturas</em>',
-        p: 'Limpeza de vidros, fachadas, placa solar e piso, feita por quem trabalha em altura com segurança.',
-        arraste: 'Veja os serviços' },
+        p: 'Limpeza de vidros, fachadas, placas solares e pisos, feita por profissionais preparados para o trabalho em altura.',
+        arraste: 'Conheça os serviços' },
       { tipo: 'servico', foto: 'servico-vidros-topo-1500', pos: '50% 30%', num: '01', h: 'Vidros e fachadas de vidro',
-        p: 'Pele de vidro de prédios, vitrines, sacadas, pé-direito alto e vidro novo de obra. Onde escada e haste não chegam, descemos de rapel.',
+        p: 'Pele de vidro de prédios, vitrines, sacadas, pé-direito alto e vidros novos de obra. Onde a escada e a haste não alcançam, o acesso é feito por rapel.',
         tags: 'Rapel · Pele de vidro · Vitrines · Sacadas · Pós-obra' },
       { tipo: 'servico', foto: 'servico-fachada-acm-1500', pos: '50% 35%', num: '02', h: 'Fachadas',
-        p: 'Poluição, limo e sujeira saem do ACM, da pastilha, da textura e da pedra. Quando é preciso, também do muro, do portão e das calhas.',
+        p: 'Removemos poluição, limo e sujeira de fachadas de ACM, pastilha, textura e pedra. Quando necessário, também do muro, do portão e das calhas.',
         tags: 'ACM · Pastilha · Textura · Pedra · Fachada completa' },
-      { tipo: 'servico', foto: 'servico-placa-solar-1500', pos: '50% 62%', num: '03', h: 'Placa solar',
-        p: 'Placa suja gera menos energia. Limpamos as placas de casas, comércios e indústrias sem riscar o vidro.',
-        tags: 'Casas · Comércios · Condomínios · Galpões' },
+      { tipo: 'servico', foto: 'servico-placa-solar-1500', pos: '50% 62%', num: '03', h: 'Placas solares',
+        p: 'Placa suja gera menos energia. Limpamos placas de residências, comércios e indústrias sem riscar o vidro, de forma pontual ou periódica.',
+        tags: 'Residências · Comércios · Condomínios · Galpões' },
       { tipo: 'servico', foto: 'servico-piso-1500', pos: '50% 45%', num: '04', h: 'Pisos e pedras',
-        p: 'Pisos internos e externos, pedras e áreas de lazer de condomínios, empresas e casas, com o encardido e o limo fora.',
-        tags: 'Porcelanato · Pedras · Calçadas · Pátios' },
+        p: 'Pisos internos e externos, pedras e áreas de lazer de condomínios, empresas e residências, livres do encardido e do limo.',
+        tags: 'Porcelanato · Cerâmica · Pedras · Calçadas · Pátios' },
       { tipo: 'fecho', foto: 'fecho-hora-azul-1920', pos: '50% 40%',
         h: 'Seu espaço <em>limpo e valorizado</em>',
-        p: 'Mande uma foto do que precisa limpar e receba o orçamento. Atendemos Curitiba e Região Metropolitana.' },
+        p: 'Envie uma foto do que precisa limpar e receba o orçamento sem compromisso. Atendemos Curitiba e Região Metropolitana.' },
     ],
     legenda: `
-Do térreo às grandes alturas: é isso que a Novo Ambiente limpa em Curitiba e Região.
+Do térreo às grandes alturas: estes são os serviços da Novo Ambiente em Curitiba e Região Metropolitana.
 
-🪟 Vidros e fachadas de vidro, com rapel onde escada e haste não chegam
+🪟 Vidros e fachadas de vidro, com acesso por rapel onde a escada e a haste não alcançam
 🏢 Fachadas de ACM, pastilha, textura e pedra
-☀️ Placa solar, sem riscar o vidro
+☀️ Placas solares, limpas sem riscar o vidro
 🧽 Pisos internos e externos e pedras
 
-Limpeza pontual ou periódica, para casas, condomínios, empresas e indústrias.
+Atendemos residências, condomínios, empresas e indústrias, com limpeza pontual ou periódica.
 
-📲 Mande uma foto pelo WhatsApp (41) 99779-9646 e receba o orçamento. O link está na bio.
+📲 Envie uma foto pelo WhatsApp (41) 99779-9646 e receba o orçamento. O link está na bio.
 
 #limpezadevidros #limpezadefachada #curitiba
 `,
@@ -52,34 +55,39 @@ nota: o primeiro dos 3 fixados. Responde "o que vocês fazem" para quem chega pe
         p: 'Treinamento, certificação e documentação de quem trabalha em altura.',
         arraste: 'Arraste para o lado' },
       { tipo: 'item', ico: 'i-altura', selo: 'NR-35', h: 'A norma do trabalho em altura',
-        p: 'Profissionais capacitados conforme a NR-35 para execução segura de serviços em altura.',
-        nota: 'A NR-35 é a norma de segurança para todo trabalho feito acima de 2 metros do chão.' },
+        p: 'Profissionais capacitados conforme a NR-35 para a execução segura de serviços em altura.',
+        nota: 'A NR-35 é a Norma Regulamentadora do Ministério do Trabalho que estabelece os requisitos de segurança para todo trabalho realizado acima de 2 metros do nível do chão, onde haja risco de queda.' },
       { tipo: 'item', ico: 'i-corda', selo: 'IRATA', h: 'Rapel com acesso por cordas',
         p: 'Profissionais certificados IRATA nível 1 ou 2 para serviços de acesso por cordas.',
-        nota: 'É o rapel que limpa a pele de vidro de prédios e torres, onde escada e haste não chegam.' },
-      { tipo: 'item', ico: 'i-proposta', selo: 'PGR<br>PCMSO<br>LTCAT', h: 'Documentação em ordem',
+        nota: 'A IRATA (Industrial Rope Access Trade Association) é a associação internacional que certifica profissionais de acesso por cordas. É a técnica usada na limpeza da pele de vidro de prédios e torres, onde a escada e a haste não alcançam.' },
+      { tipo: 'item', ico: 'i-proposta', selo: 'PGR · PCMSO · LTCAT', medio: true, h: 'Documentação em ordem',
         p: 'Possuímos PGR, PCMSO e LTCAT. APR e OS podem ser elaboradas mediante solicitação e custo adicional.',
-        nota: 'São os documentos que condomínios, administradoras e indústrias pedem antes de liberar o serviço.' },
+        defs: [
+          ['PGR', 'Programa de Gerenciamento de Riscos'],
+          ['PCMSO', 'Programa de Controle Médico de Saúde Ocupacional'],
+          ['LTCAT', 'Laudo Técnico das Condições Ambientais do Trabalho'],
+          ['APR e OS', 'Análise Preliminar de Risco e Ordem de Serviço'],
+        ] },
       { tipo: 'fecho', foto: 'servico-altura', pos: '50% 30%',
-        h: 'Antes de fechar, <em>pergunte</em>',
-        p: 'Síndico, administradora ou empresa: na hora de contratar um serviço em altura, pergunte pelo treinamento e pela documentação da equipe.',
-        cta: 'Fale com a gente' },
+        h: 'Antes de contratar, <em>verifique</em>',
+        p: 'Síndicos, administradoras e empresas: antes de contratar um serviço em altura, solicite a comprovação do treinamento e a documentação da equipe.',
+        cta: 'Solicite seu orçamento' },
     ],
     legenda: `
-Limpar vidro e fachada em altura pede mais do que equipamento.
+Limpar vidros e fachadas em altura exige mais do que equipamento.
 
-✅ NR-35: profissionais capacitados para trabalho em altura
+✅ NR-35: profissionais capacitados para o trabalho em altura
 ✅ IRATA nível 1 ou 2 no rapel, o acesso por cordas
-✅ PGR, PCMSO e LTCAT. APR e OS sob solicitação
+✅ PGR, PCMSO e LTCAT. APR e OS mediante solicitação
 
-Se você é síndico, administradora ou cuida de uma empresa, pergunte por isso antes de contratar qualquer serviço em altura.
+Se você é síndico, trabalha em uma administradora ou responde por uma empresa, solicite essas informações antes de contratar qualquer serviço em altura.
 
-📲 Orçamento pelo WhatsApp (41) 99779-9646, link na bio.
+📲 Orçamento pelo WhatsApp (41) 99779-9646. O link está na bio.
 
 #trabalhoemaltura #nr35 #limpezadefachada
 `,
     info: `ordem: 2 de 3 · etiqueta: Post fixado
-nota: responde "por que confiar". Os textos de NR-35, IRATA e documentação são os mesmos do site, que vocês mandaram em 25/11`,
+nota: responde "por que confiar". Os textos de NR-35, IRATA e documentação são os mesmos do site, que vocês enviaram em 25/11`,
   },
 
   {
@@ -89,18 +97,19 @@ nota: responde "por que confiar". Os textos de NR-35, IRATA e documentação sã
         h: 'Orçamento <em>pelo WhatsApp</em>',
         p: 'Em três passos, sem sair de casa ou da empresa.',
         arraste: 'Veja como' },
-      { tipo: 'passos', kicker: 'Passo a passo', h: 'Três passos <em>e a proposta chega</em>',
+      { tipo: 'passos', kicker: 'Passo a passo', h: 'Três passos <em>até a proposta</em>',
         itens: [
-          { h: 'Mande fotos', p: 'Do vidro, da fachada, da placa solar ou do piso que precisa limpar.' },
-          { h: 'Diga o bairro', p: 'E conte em poucas palavras o que precisa.' },
-          { h: 'Receba a proposta', p: 'Ou marque uma visita técnica, quando o serviço pede.' },
+          { h: 'Envie fotos', p: 'Do vidro, da fachada, da placa solar ou do piso que precisa de limpeza.' },
+          { h: 'Informe o bairro', p: 'E descreva brevemente o serviço.' },
+          { h: 'Receba a proposta', p: 'Ou agende uma visita técnica, quando o serviço exigir.' },
         ] },
-      { tipo: 'claro', kicker: 'Antes de fechar', h: 'O que todo cliente <em>pergunta</em>',
+      { tipo: 'claro', kicker: 'Dúvidas frequentes', h: 'O que nossos clientes <em>perguntam</em>',
         itens: [
-          { ico: 'i-loja', h: 'Formas de pagamento', p: 'Pix, dinheiro, cartão de débito ou crédito e boleto para empresas.' },
-          { ico: 'i-proposta', h: 'Nota fiscal', p: 'Sim, emitimos nota fiscal.' },
-          { ico: 'i-fone', h: 'Fim de semana', p: 'Atendemos fora do horário comercial e no fim de semana, com agendamento.' },
-          { ico: 'i-agenda', h: 'Limpeza periódica', p: 'Semanal, quinzenal, mensal, trimestral ou semestral, com o plano montado para você.' },
+          { ico: 'i-loja', h: 'Formas de pagamento', p: 'Pix, dinheiro, cartão de débito ou de crédito (à vista ou parcelado) e boleto para empresas.' },
+          { ico: 'i-proposta', h: 'Nota fiscal', p: 'Emitimos nota fiscal.' },
+          { ico: 'i-fone', h: 'Fora do horário comercial', p: 'Atendemos também aos fins de semana, mediante agendamento.' },
+          { ico: 'i-agenda', h: 'Limpeza periódica', p: 'Semanal, quinzenal, mensal, trimestral ou semestral, conforme a necessidade de cada cliente.' },
+          { ico: 'i-mapa', h: 'Região atendida', p: 'Curitiba e Região Metropolitana, com visita técnica presencial.' },
         ] },
       { tipo: 'elogios', kicker: 'Quem já contratou', h: 'O que dizem <em>os clientes</em>',
         itens: [
@@ -108,21 +117,21 @@ nota: responde "por que confiar". Os textos de NR-35, IRATA e documentação sã
           { n: 'Maykon B.', cargo: 'Síndico profissional', t: 'Ótima empresa, me atenderam super bem. Pessoal e equipamentos qualificados.' },
           { n: 'Jose Miguel R.', t: 'Serviço 5 estrelas, os moços que vieram aqui são muito competentes e atenciosos.' },
         ],
-        fonte: 'Avaliações reais do nosso perfil no Google.' },
+        fonte: 'Avaliações reais do nosso perfil no Google, reproduzidas como foram escritas.' },
       { tipo: 'fecho', foto: 'fecho-hora-azul-1920', pos: '50% 40%',
-        h: 'Mande a foto <em>e a gente orça</em>',
-        p: 'Atendemos Curitiba e Região Metropolitana, com visita técnica quando o serviço pede.' },
+        h: 'Envie a foto <em>e receba o orçamento</em>',
+        p: 'Atendemos Curitiba e Região Metropolitana, com visita técnica quando o serviço exigir.' },
     ],
     legenda: `
-Pedir orçamento é simples:
+Solicitar um orçamento é simples:
 
-1️⃣ Mande fotos do que precisa limpar
-2️⃣ Diga o bairro e conte o que precisa
-3️⃣ Receba a proposta, ou marque uma visita técnica
+1️⃣ Envie fotos do que precisa limpar
+2️⃣ Informe o bairro e descreva o serviço
+3️⃣ Receba a proposta ou agende uma visita técnica
 
-Aceitamos Pix, dinheiro, cartão e boleto para empresas, emitimos nota fiscal e atendemos no fim de semana com agendamento.
+Aceitamos Pix, dinheiro, cartão e boleto para empresas, emitimos nota fiscal e atendemos aos fins de semana, mediante agendamento.
 
-📲 WhatsApp (41) 99779-9646, link na bio.
+📲 WhatsApp (41) 99779-9646. O link está na bio.
 
 #limpezadevidros #curitiba #orcamento
 `,

@@ -56,14 +56,20 @@ h1 em { margin-top: 6px; }
 .painel .tags { margin-top: 26px; font: 500 24px/1.5 var(--sans); letter-spacing: .04em; color: var(--azul-claro); }
 
 /* fundo de estampa do uniforme */
+/* 30/11: fundo uniforme (o degradê deixava uma faixa mais clara em cima) */
 .estampa { position: absolute; inset: 0; background:
-  linear-gradient(160deg, rgba(8, 25, 42, .86), rgba(2, 11, 20, .95)), url("../img/estampa-uniforme-1600.webp") center / cover; }
-.item { position: absolute; inset: auto var(--m) 120px; z-index: 2; }
+  linear-gradient(rgba(5, 18, 31, .93), rgba(5, 18, 31, .93)), url("../img/estampa-uniforme-1600.webp") center / cover; }
+.item { position: absolute; inset: 250px var(--m) 110px; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
 .ico.grande { width: 120px; height: 120px; color: var(--azul); stroke-width: 1.3; }
 .item .selo { margin-top: 44px; max-width: none; font: 600 150px/.9 var(--sans); letter-spacing: -.04em; color: var(--off); }
 .item h2 { margin-top: 34px; font: 400 56px/1.12 var(--serif); color: var(--azul-claro); }
 .item p { margin-top: 26px; max-width: 900px; font: 400 35px/1.42 var(--sans); color: var(--claro-2); }
-.item .nota { margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(244, 248, 250, .2); font-size: 27px; color: rgba(244, 248, 250, .64); }
+.item .selo.medio { font-size: 96px; letter-spacing: -.03em; }
+.item .nota { margin-top: 30px; font-size: 27px; line-height: 1.45; color: rgba(244, 248, 250, .66); }
+.defs { margin-top: 40px; display: grid; gap: 22px; }
+.defs div { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: baseline; padding: 22px 28px; border-radius: 20px; background: rgba(244, 248, 250, .06); }
+.defs dt { font: 600 32px/1.2 var(--sans); color: var(--azul-claro); }
+.defs dd { font: 400 28px/1.35 var(--sans); color: var(--claro-2); }
 
 /* listas */
 .lista { position: absolute; inset: 250px var(--m) 90px; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
@@ -78,7 +84,7 @@ h1 em { margin-top: 6px; }
 .slide:has(.clara) .pag { background: rgba(8, 25, 42, .06); box-shadow: inset 0 0 0 1px rgba(8, 25, 42, .16); color: var(--marinho); }
 .slide:has(.clara) .marca img { filter: none; }
 .clara .kicker { color: var(--azul-texto); }
-.clara ul { gap: 34px; }
+.clara ul { gap: 28px; margin-top: 46px; }
 .clara li { grid-template-columns: 76px 1fr; }
 .clara li .ico { width: 76px; height: 76px; padding: 16px; border-radius: 22px; background: #e2eef6; color: var(--azul-texto); stroke-width: 1.6; }
 .clara li p { color: var(--texto-2); }
@@ -100,3 +106,9 @@ h2.grande { font: 500 100px/1.02 var(--sans); letter-spacing: -.025em; }
 .cta-r { font: 500 26px/1.2 var(--sans); letter-spacing: .04em; color: rgba(255, 255, 255, .86); }
 .cta-n { margin-top: 6px; font: 600 54px/1 var(--sans); letter-spacing: .01em; color: #fff; }
 .site { margin-top: 30px; font: 500 28px/1 var(--sans); letter-spacing: .04em; color: var(--azul-claro); }
+
+/* 30/11: na capa a linha de cima cai na parte clara da foto; o véu sobe mais e ela ganha sombra */
+.t-capa .veu { background:
+  linear-gradient(180deg, rgba(2, 11, 20, .62) 0%, rgba(2, 11, 20, 0) 22%),
+  linear-gradient(0deg, var(--marinho) 0%, rgba(8, 25, 42, .92) 34%, rgba(8, 25, 42, .55) 52%, rgba(8, 25, 42, 0) 72%); }
+.t-capa .kicker { color: #cfe6f5; text-shadow: 0 1px 14px rgba(2, 11, 20, .85); }
