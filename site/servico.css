@@ -284,11 +284,5 @@
   .sv-home .eb-titulo { min-height: 0; padding-top: max(0px, calc(125vw - 7.7rem - 1.5rem)); }
 }
 
-/* 30/11: a bolinha de WhatsApp e a janelinha que o GTM de quem roda os anúncios deles monta (vêm do site antigo e
-   continuam: o envio vira conversão e vai pra planilha deles). No celular ficam acima da barra fixa, sem cobrir os
-   botões; os campos aceitam digitar e selecionar mesmo com a proteção contra cópia */
-body [data-mbz-button-popup-root] input { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
-@media (max-width: 47.99rem) {
-  body .mbz-whatsapp-fab { right: 16px; bottom: calc(4.45rem + env(safe-area-inset-bottom) + 12px); width: 56px; height: 56px; }
-  body [data-mbz-button-popup-root] { right: 16px; max-width: calc(100% - 32px); bottom: calc(4.45rem + env(safe-area-inset-bottom) + 80px); }
-}
+/* 01/12: a bolinha de WhatsApp e a janelinha que o GTM deles monta ficam escondidas no site novo (ela, 01/12: não sabe pra onde vão esses contatos; decisão do Vinicius: fica só o nosso botão). O GTM segue igual e a conversão do Google Ads continua no clique dos nossos botões de WhatsApp. Para voltar, apagar esta linha */
+.mbz-whatsapp-fab, [data-mbz-button-popup-root] { display: none !important; }
