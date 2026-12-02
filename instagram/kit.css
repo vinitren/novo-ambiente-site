@@ -143,9 +143,8 @@ h2.grande { font: 500 100px/1.02 var(--sans); letter-spacing: -.025em; }
 
 /* fecho: a foto em cima com borda reta e o telefone grande embaixo */
 .v2.t-fecho2 { background: var(--marinho); }
-.v2.t-fecho2 .foto { bottom: 640px; }
-.v2.t-fecho2 .veu { bottom: 640px; background: linear-gradient(180deg, rgba(2, 11, 20, .55) 0%, rgba(2, 11, 20, 0) 30%); }
-.fecho2 { position: absolute; inset: auto 64px 64px; z-index: 2; }
+.v2.t-fecho2 .veu { background: linear-gradient(180deg, rgba(2, 11, 20, .55) 0%, rgba(2, 11, 20, 0) 22%); }
+.fecho2 { position: absolute; inset: auto 0 0; padding: 60px 64px 64px; background: var(--marinho); z-index: 2; }
 .fecho2 h2 { font: 500 96px/.98 var(--sans); letter-spacing: -.03em; }
 .fecho2 h2 em { margin-top: 6px; color: #bfe0f4; }
 .fecho2 .sub { margin-top: 30px; max-width: 900px; font: 400 33px/1.38 var(--sans); color: rgba(244, 248, 250, .84); }
@@ -154,6 +153,23 @@ h2.grande { font: 500 100px/1.02 var(--sans); letter-spacing: -.025em; }
 .fone small { display: block; font: 500 26px/1.2 var(--sans); color: rgba(255, 255, 255, .86); }
 .fone strong { display: block; margin-top: 8px; font: 600 80px/1 var(--sans); letter-spacing: -.01em; color: #fff; font-variant-numeric: tabular-nums; }
 .fecho2 .site { margin-top: 26px; }
+
+/* slide só de texto (post 2): a vidraça é o slide inteiro; a sigla é a protagonista */
+.v2.t-item2 { background: var(--off); color: var(--texto); }
+.v2.t-item2::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px; background: var(--azul); z-index: 3; }
+.v2.t-item2 .marca img { filter: none; }
+.vidro { position: absolute; inset: 0; padding: 272px 64px 72px; display: flex; flex-direction: column; z-index: 2; }
+.vidro .selo { margin-top: 64px; font: 600 300px/.86 var(--sans); letter-spacing: -.04em; color: var(--marinho); }
+.vidro .selo.medio { display: flex; font-size: 90px; line-height: 1; letter-spacing: -.03em; }
+.vidro .selo.medio span + span { margin-left: 28px; padding-left: 28px; border-left: 3px solid var(--azul); }
+.vidro h2 { margin-top: 44px; font: 400 70px/1.08 var(--serif); color: var(--azul-texto); }
+.vidro .corpo { margin-top: 32px; max-width: 920px; font: 400 40px/1.38 var(--sans); color: var(--texto); }
+.vidro .nota { margin-top: auto; padding-top: 30px; border-top: 1px solid rgba(8, 25, 42, .16); font: 400 28px/1.45 var(--sans); color: var(--texto-2); }
+.defs2 { margin-top: 44px; }
+.defs2 div { display: grid; grid-template-columns: 190px 1fr; gap: 28px; align-items: baseline; padding: 22px 0; border-top: 1px solid rgba(8, 25, 42, .16); }
+.defs2 div:last-child { border-bottom: 1px solid rgba(8, 25, 42, .16); }
+.defs2 dt { font: 600 34px/1.2 var(--sans); color: var(--azul-texto); }
+.defs2 dd { font: 400 30px/1.35 var(--sans); color: var(--texto-2); }
 
 /* 30/11: na capa a linha de cima cai na parte clara da foto; o véu sobe mais e ela ganha sombra */
 .t-capa .veu { background:

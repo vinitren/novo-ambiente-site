@@ -63,6 +63,12 @@ const tipos = {
     <div class="vidraca${s.cheia ? ' cheia' : ''}"><p class="indice">${post.slides.filter((x) => x.onde).map((x) => x.onde === s.onde ? `<b>${x.onde}</b>` : `<span>${x.onde}</span>`).join('')}</p>
     <h2>${s.h}</h2><p>${s.p}</p><p class="tags">${s.tags}</p></div>`,
 
+  /* slide só de texto: a vidraça vira o slide inteiro; a sigla é a protagonista, sem ícone nem cartão */
+  item2: (s, post) => `<div class="vidro">
+    <p class="indice">${post.slides.filter((x) => x.onde).map((x) => x.onde === s.onde ? `<b>${x.onde}</b>` : `<span>${x.onde}</span>`).join('')}</p>
+    <p class="selo${s.medio ? ' medio' : ''}">${s.medio ? s.selo.split(' · ').map((x) => `<span>${x}</span>`).join('') : s.selo}</p><h2>${s.h}</h2><p class="corpo">${s.p}</p>
+    ${s.defs ? `<dl class="defs2">${s.defs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}${s.nota ? `<p class="nota">${s.nota}</p>` : ''}</div>`,
+
   fecho2: (s) => `<div class="foto"><img src="${img(s.foto)}" style="object-position:${s.pos || '50% 50%'}"></div><div class="veu"></div>
     <div class="fecho2"><h2>${s.h}</h2><p class="sub">${s.p}</p>
     <div class="fone">${ico('i-wa', 'ico wa')}<div><small>${s.cta || 'Orçamento pelo WhatsApp'}</small><strong>${WA}</strong></div></div>
@@ -75,7 +81,7 @@ const tipos = {
 };
 
 const pagina = (post) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${post.titulo}</title><style>${css}</style></head><body>${sprite}
-${post.slides.map((s, i) => `<section class="slide t-${s.tipo}${post.v2 ? ' v2' : ''}">${tipos[s.tipo](s, post)}${post.v2 ? marca(i + 1, post.slides.length).replace(/<span class="pag">.*?<\/span>/, '') : s.tipo === 'claro' || s.tipo === 'elogios' ? marca(i + 1, post.slides.length).replace('logo-branca', 'logo-escura') : marca(i + 1, post.slides.length)}</section>`).join('\n')}
+${post.slides.map((s, i) => `<section class="slide t-${s.tipo}${post.v2 ? ' v2' : ''}">${tipos[s.tipo](s, post)}${post.v2 ? marca(i + 1, post.slides.length).replace(/<span class="pag">.*?<\/span>/, '').replace('logo-branca', s.tipo === 'item2' ? 'logo-escura' : 'logo-branca') : s.tipo === 'claro' || s.tipo === 'elogios' ? marca(i + 1, post.slides.length).replace('logo-branca', 'logo-escura') : marca(i + 1, post.slides.length)}</section>`).join('\n')}
 </body></html>`;
 
 /* --so p1 monta só os posts cujo id começa assim (pra comparar um post sem mexer nos outros) */

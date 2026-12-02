@@ -50,19 +50,19 @@ nota: O primeiro dos 3 fixados. Responde "o que vocês fazem" para quem chega pe
   },
 
   {
-    id: 'p2-seguranca', pasta: '02 Trabalho em altura com segurança', titulo: 'Trabalho em altura com segurança',
+    id: 'p2-seguranca', pasta: '02 Trabalho em altura com segurança', titulo: 'Trabalho em altura com segurança', v2: true,
     slides: [
-      { tipo: 'capa', foto: 'entrada-rapel-cel-1080', pos: '50% 30%', kicker: 'Trabalho em altura',
+      { tipo: 'capa2', foto: 'entrada-rapel-cel-1080', pos: '50% 30%', rodape: 'Trabalho em altura',
         h: 'Limpeza em altura <em>com segurança</em>',
         p: 'Treinamento, certificação e documentação de quem trabalha em altura.',
         arraste: 'Arraste para o lado' },
-      { tipo: 'item', ico: 'i-altura', selo: 'NR-35', h: 'A norma do trabalho em altura',
+      { tipo: 'item2', onde: 'NR-35', selo: 'NR-35', h: 'A norma do trabalho em altura',
         p: 'Profissionais capacitados conforme a NR-35 para a execução segura de serviços em altura.',
         nota: 'A NR-35 é a Norma Regulamentadora do Ministério do Trabalho que estabelece os requisitos de segurança para todo trabalho realizado acima de 2 metros do nível do chão, onde haja risco de queda.' },
-      { tipo: 'item', ico: 'i-corda', selo: 'IRATA', h: 'Rapel com acesso por cordas',
+      { tipo: 'item2', onde: 'IRATA', selo: 'IRATA', h: 'Rapel com acesso por cordas',
         p: 'Profissionais certificados IRATA nível 1 ou 2 para serviços de acesso por cordas.',
         nota: 'A IRATA (Industrial Rope Access Trade Association) é a associação internacional que certifica profissionais de acesso por cordas. É a técnica usada na limpeza da pele de vidro de prédios e torres, onde a escada e a haste não alcançam.' },
-      { tipo: 'item', ico: 'i-proposta', selo: 'PGR · PCMSO · LTCAT', medio: true, h: 'Documentação em ordem',
+      { tipo: 'item2', onde: 'Documentação', selo: 'PGR · PCMSO · LTCAT', medio: true, h: 'Documentação em ordem',
         p: 'Possuímos PGR, PCMSO e LTCAT. APR e OS podem ser elaboradas mediante solicitação e custo adicional.',
         defs: [
           ['PGR', 'Programa de Gerenciamento de Riscos'],
@@ -70,7 +70,7 @@ nota: O primeiro dos 3 fixados. Responde "o que vocês fazem" para quem chega pe
           ['LTCAT', 'Laudo Técnico das Condições Ambientais do Trabalho'],
           ['APR e OS', 'Análise Preliminar de Risco e Ordem de Serviço'],
         ] },
-      { tipo: 'fecho', foto: 'servico-altura', pos: '50% 30%',
+      { tipo: 'fecho2', foto: 'servico-altura', pos: '50% 30%',
         h: 'Antes de contratar, <em>verifique</em>',
         p: 'Síndicos, administradoras e empresas: antes de contratar um serviço em altura, solicite a comprovação do treinamento e a documentação da equipe.',
         cta: 'Solicite seu orçamento' },
