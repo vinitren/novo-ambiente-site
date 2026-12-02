@@ -53,6 +53,21 @@ const tipos = {
   elogios: (s) => `<div class="lista clara"><p class="kicker">${s.kicker}</p><h2>${s.h}</h2><p class="estrelas">★★★★★</p>
     <div class="elogios">${s.itens.map((i) => `<blockquote><p>“${i.t}”</p><cite>${i.n}${i.cargo ? ` · ${i.cargo}` : ''}</cite></blockquote>`).join('')}</div><p class="fonte">${s.fonte}</p></div>`,
 
+  /* 02/12: desenho novo (post 1) */
+  capa2: (s) => `<div class="foto"><img src="${img(s.foto)}" style="object-position:${s.pos || '50% 50%'}"></div><div class="veu"></div>
+    <div class="capa2"><h1>${s.h}</h1><p class="sub">${s.p}</p></div>
+    <p class="barra"><span>${s.rodape}</span><span class="ir">${s.arraste || 'Arraste para o lado'} ${ico('i-seta')}</span></p>`,
+
+  /* subir: a foto tem o formato do slide; quando o assunto está embaixo, ela sobe e a vidraça ocupa a largura toda (cheia) */
+  servico2: (s, post) => `<div class="foto"><img src="${img(s.foto)}" style="object-position:${s.pos || '50% 50%'}${s.subir ? `;transform:translateY(-${s.subir})` : ''}"></div><div class="veu"></div>
+    <div class="vidraca${s.cheia ? ' cheia' : ''}"><p class="indice">${post.slides.filter((x) => x.onde).map((x) => x.onde === s.onde ? `<b>${x.onde}</b>` : `<span>${x.onde}</span>`).join('')}</p>
+    <h2>${s.h}</h2><p>${s.p}</p><p class="tags">${s.tags}</p></div>`,
+
+  fecho2: (s) => `<div class="foto"><img src="${img(s.foto)}" style="object-position:${s.pos || '50% 50%'}"></div><div class="veu"></div>
+    <div class="fecho2"><h2>${s.h}</h2><p class="sub">${s.p}</p>
+    <div class="fone">${ico('i-wa', 'ico wa')}<div><small>${s.cta || 'Orçamento pelo WhatsApp'}</small><strong>${WA}</strong></div></div>
+    <p class="site">${SITE}</p></div>`,
+
   fecho: (s) => `<div class="foto"><img src="${img(s.foto)}" style="object-position:${s.pos || '50% 50%'}"></div><div class="veu forte"></div>
     <div class="texto"><h2 class="grande">${s.h}</h2><p class="sub">${s.p}</p>
     <div class="cta">${ico('i-wa', 'ico wa')}<div><p class="cta-r">${s.cta || 'Orçamento pelo WhatsApp'}</p><p class="cta-n">${WA}</p></div></div>
@@ -60,11 +75,13 @@ const tipos = {
 };
 
 const pagina = (post) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${post.titulo}</title><style>${css}</style></head><body>${sprite}
-${post.slides.map((s, i) => `<section class="slide t-${s.tipo}">${tipos[s.tipo](s)}${s.tipo === 'claro' || s.tipo === 'elogios' ? marca(i + 1, post.slides.length).replace('logo-branca', 'logo-escura') : marca(i + 1, post.slides.length)}</section>`).join('\n')}
+${post.slides.map((s, i) => `<section class="slide t-${s.tipo}${post.v2 ? ' v2' : ''}">${tipos[s.tipo](s, post)}${post.v2 ? marca(i + 1, post.slides.length).replace(/<span class="pag">.*?<\/span>/, '') : s.tipo === 'claro' || s.tipo === 'elogios' ? marca(i + 1, post.slides.length).replace('logo-branca', 'logo-escura') : marca(i + 1, post.slides.length)}</section>`).join('\n')}
 </body></html>`;
 
+/* --so p1 monta só os posts cujo id começa assim (pra comparar um post sem mexer nos outros) */
+const so = process.argv.includes('--so') ? process.argv[process.argv.indexOf('--so') + 1] : '';
 const arquivos = [];
-for (const post of POSTS) {
+for (const post of POSTS.filter((p) => p.id.startsWith(so))) {
   const f = join(dist, post.id + '.html');
   writeFileSync(f, pagina(post));
   arquivos.push([post, f]);

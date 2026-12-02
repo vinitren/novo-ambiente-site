@@ -7,25 +7,25 @@
 
 export const POSTS = [
   {
-    id: 'p1-o-que-limpamos', pasta: '01 O que limpamos', titulo: 'O que limpamos',
+    id: 'p1-o-que-limpamos', pasta: '01 O que limpamos', titulo: 'O que limpamos', v2: true,
     slides: [
-      { tipo: 'capa', foto: 'servico-altura', pos: '50% 40%', kicker: 'Curitiba e Região Metropolitana',
+      { tipo: 'capa2', foto: 'servico-altura', pos: '50% 30%', rodape: 'Curitiba e Região Metropolitana',
         h: 'Do térreo <em>às grandes alturas</em>',
         p: 'Limpeza de vidros, fachadas, placas solares e pisos, feita por profissionais preparados para o trabalho em altura.',
         arraste: 'Conheça os serviços' },
-      { tipo: 'servico', foto: 'servico-vidros-topo-1500', pos: '50% 30%', num: '01', h: 'Vidros e fachadas de vidro',
+      { tipo: 'servico2', onde: 'Vidros', foto: 'servico-vidros-topo-1500', pos: '50% 30%', num: '01', h: 'Vidros e fachadas de vidro',
         p: 'Pele de vidro de prédios, vitrines, sacadas, pé-direito alto e vidros novos de obra. Onde a escada e a haste não alcançam, o acesso é feito por rapel.',
         tags: 'Rapel · Pele de vidro · Vitrines · Sacadas · Pós-obra' },
-      { tipo: 'servico', foto: 'servico-fachada-acm-1500', pos: '50% 35%', num: '02', h: 'Fachadas',
+      { tipo: 'servico2', onde: 'Fachadas', foto: 'servico-fachada-acm-1500', pos: '50% 35%', num: '02', h: 'Fachadas',
         p: 'Removemos poluição, limo e sujeira de fachadas de ACM, pastilha, textura e pedra. Quando necessário, também do muro, do portão e das calhas.',
         tags: 'ACM · Pastilha · Textura · Pedra · Fachada completa' },
-      { tipo: 'servico', foto: 'servico-placa-solar-1500', pos: '50% 62%', num: '03', h: 'Placas solares',
+      { tipo: 'servico2', onde: 'Placas solares', foto: 'servico-placa-solar-1500', pos: '50% 62%', subir: '40%', cheia: true, num: '03', h: 'Placas solares',
         p: 'Placa suja gera menos energia. Limpamos placas de residências, comércios e indústrias sem riscar o vidro, de forma pontual ou periódica.',
         tags: 'Residências · Comércios · Condomínios · Galpões' },
-      { tipo: 'servico', foto: 'servico-piso-1500', pos: '50% 45%', num: '04', h: 'Pisos e pedras',
+      { tipo: 'servico2', onde: 'Pisos', foto: 'servico-piso-1500', pos: '50% 45%', num: '04', h: 'Pisos e pedras',
         p: 'Pisos internos e externos, pedras e áreas de lazer de condomínios, empresas e residências, livres do encardido e do limo.',
         tags: 'Porcelanato · Cerâmica · Pedras · Calçadas · Pátios' },
-      { tipo: 'fecho', foto: 'fecho-hora-azul-1920', pos: '50% 40%',
+      { tipo: 'fecho2', foto: 'fecho-hora-azul-1920', pos: '50% 40%',
         h: 'Seu espaço <em>limpo e valorizado</em>',
         p: 'Envie uma foto do que precisa limpar e receba o orçamento sem compromisso. Atendemos Curitiba e Região Metropolitana.' },
     ],
@@ -43,8 +43,10 @@ Atendemos residências, condomínios, empresas e indústrias, com limpeza pontua
 
 #limpezadevidros #limpezadefachada #curitiba
 `,
-    info: `ordem: 1 de 3 · etiqueta: Post fixado
-nota: o primeiro dos 3 fixados. Responde "o que vocês fazem" para quem chega pelo Google ou por indicação`,
+    info: `titulo: O que limpamos
+etiqueta: Post fixado
+ordem: 1 de 3
+nota: O primeiro dos 3 fixados. Responde "o que vocês fazem" para quem chega pelo Google ou por indicação.`,
   },
 
   {
@@ -86,8 +88,10 @@ Se você é síndico, trabalha em uma administradora ou responde por uma empresa
 
 #trabalhoemaltura #nr35 #limpezadefachada
 `,
-    info: `ordem: 2 de 3 · etiqueta: Post fixado
-nota: responde "por que confiar". Os textos de NR-35, IRATA e documentação são os mesmos do site, que vocês enviaram em 25/11`,
+    info: `titulo: Trabalho em altura com segurança
+etiqueta: Post fixado
+ordem: 2 de 3
+nota: Responde "por que confiar". Os textos de NR-35, IRATA e documentação são os mesmos do site, que vocês enviaram em 25/11.`,
   },
 
   {
@@ -135,7 +139,9 @@ Aceitamos Pix, dinheiro, cartão e boleto para empresas, emitimos nota fiscal e 
 
 #limpezadevidros #curitiba #orcamento
 `,
-    info: `ordem: 3 de 3 · etiqueta: Post fixado
-nota: responde "como eu peço". Os 3 elogios são avaliações reais do perfil de vocês no Google`,
+    info: `titulo: Como pedir o orçamento
+etiqueta: Post fixado
+ordem: 3 de 3
+nota: Responde "como eu peço". Os 3 elogios são avaliações reais do perfil de vocês no Google.`,
   },
 ];

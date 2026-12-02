@@ -107,6 +107,54 @@ h2.grande { font: 500 100px/1.02 var(--sans); letter-spacing: -.025em; }
 .cta-n { margin-top: 6px; font: 600 54px/1 var(--sans); letter-spacing: .01em; color: #fff; }
 .site { margin-top: 30px; font: 500 28px/1 var(--sans); letter-spacing: .04em; color: var(--azul-claro); }
 
+/* ---------- 02/12: desenho novo (post 1). A referência deles: foto em tela cheia e marca grande.
+   Sem etiqueta em cima do título, sem 01/02/03, sem o 1/6 (o Instagram já mostra os pontos).
+   Cada tipo de slide tem a sua forma: capa (foto e título enorme), serviço (foto e vidraça clara),
+   fecho (o telefone é o protagonista). ---------- */
+.v2 .marca { inset: 64px 64px auto; }
+.v2 .marca img { height: 132px; }
+
+/* capa */
+.v2.t-capa2 .veu { background:
+  linear-gradient(180deg, rgba(2, 11, 20, .55) 0%, rgba(2, 11, 20, 0) 20%),
+  linear-gradient(0deg, rgba(2, 11, 20, .96) 0%, rgba(2, 11, 20, .88) 30%, rgba(8, 25, 42, .35) 52%, rgba(8, 25, 42, 0) 66%); }
+.capa2 { position: absolute; inset: auto 64px 148px; z-index: 2; }
+.capa2 h1 { margin: 0; font: 500 150px/.92 var(--sans); letter-spacing: -.035em; text-wrap: balance; }
+.capa2 h1 em { margin-top: 10px; font-weight: 400; letter-spacing: -.025em; color: #bfe0f4; }
+.capa2 .sub { margin-top: 40px; max-width: 860px; font: 400 36px/1.36 var(--sans); color: rgba(244, 248, 250, .86); }
+.barra { position: absolute; inset: auto 64px 64px; z-index: 2; display: flex; justify-content: space-between; align-items: center;
+  padding-top: 28px; border-top: 1px solid rgba(244, 248, 250, .28);
+  font: 500 26px/1 var(--sans); letter-spacing: .02em; color: rgba(244, 248, 250, .86); }
+.barra .ir { display: flex; align-items: center; gap: 14px; color: #fff; }
+.barra .ico { width: 34px; height: 34px; color: var(--azul); }
+
+/* serviço: a foto inteira e uma vidraça clara, de borda reta, presa no canto */
+.v2.t-servico2 .veu { background: linear-gradient(180deg, rgba(2, 11, 20, .5) 0%, rgba(2, 11, 20, 0) 22%); }
+.vidraca { position: absolute; left: 0; bottom: 0; z-index: 2; width: 952px; padding: 52px 64px 60px;
+  background: var(--off); color: var(--texto); }
+.vidraca::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 10px; background: var(--azul); }
+.vidraca.cheia { width: 100%; }
+.indice { display: flex; gap: 34px; font: 500 25px/1 var(--sans); color: rgba(11, 29, 46, .42); }
+.indice b { font-weight: 600; color: var(--azul-texto); }
+.vidraca h2 { margin-top: 40px; font: 500 92px/.98 var(--sans); letter-spacing: -.03em; color: var(--marinho); text-wrap: balance; }
+.vidraca p { margin-top: 26px; font: 400 33px/1.4 var(--sans); color: var(--texto-2); }
+.vidraca .tags { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--linha, rgba(8, 25, 42, .16));
+  font: 500 25px/1.5 var(--sans); letter-spacing: .01em; word-spacing: .22em; color: var(--azul-texto); }
+
+/* fecho: a foto em cima com borda reta e o telefone grande embaixo */
+.v2.t-fecho2 { background: var(--marinho); }
+.v2.t-fecho2 .foto { bottom: 640px; }
+.v2.t-fecho2 .veu { bottom: 640px; background: linear-gradient(180deg, rgba(2, 11, 20, .55) 0%, rgba(2, 11, 20, 0) 30%); }
+.fecho2 { position: absolute; inset: auto 64px 64px; z-index: 2; }
+.fecho2 h2 { font: 500 96px/.98 var(--sans); letter-spacing: -.03em; }
+.fecho2 h2 em { margin-top: 6px; color: #bfe0f4; }
+.fecho2 .sub { margin-top: 30px; max-width: 900px; font: 400 33px/1.38 var(--sans); color: rgba(244, 248, 250, .84); }
+.fone { margin-top: 48px; display: flex; align-items: center; gap: 26px; padding: 30px 36px; background: var(--azul-texto); }
+.fone .ico.wa { width: 84px; height: 84px; }
+.fone small { display: block; font: 500 26px/1.2 var(--sans); color: rgba(255, 255, 255, .86); }
+.fone strong { display: block; margin-top: 8px; font: 600 80px/1 var(--sans); letter-spacing: -.01em; color: #fff; font-variant-numeric: tabular-nums; }
+.fecho2 .site { margin-top: 26px; }
+
 /* 30/11: na capa a linha de cima cai na parte clara da foto; o véu sobe mais e ela ganha sombra */
 .t-capa .veu { background:
   linear-gradient(180deg, rgba(2, 11, 20, .62) 0%, rgba(2, 11, 20, 0) 22%),
