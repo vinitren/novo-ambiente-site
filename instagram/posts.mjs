@@ -95,19 +95,19 @@ nota: Responde "por que confiar". Os textos de NR-35, IRATA e documentação sã
   },
 
   {
-    id: 'p3-orcamento', pasta: '03 Como pedir o orçamento', titulo: 'Como pedir o orçamento',
+    id: 'p3-orcamento', pasta: '03 Como pedir o orçamento', titulo: 'Como pedir o orçamento', v2: true,
     slides: [
-      { tipo: 'capa', foto: 'servico-vitrine', pos: '50% 20%', kicker: 'Como funciona',
+      { tipo: 'capa2', foto: 'servico-vitrine', pos: '50% 20%', rodape: 'Como funciona',
         h: 'Orçamento <em>pelo WhatsApp</em>',
         p: 'Em três passos, sem sair de casa ou da empresa.',
         arraste: 'Veja como' },
-      { tipo: 'passos', kicker: 'Passo a passo', h: 'Três passos <em>até a proposta</em>',
+      { tipo: 'passos2', h: 'Três passos <em>até a proposta</em>',
         itens: [
           { h: 'Envie fotos', p: 'Do vidro, da fachada, da placa solar ou do piso que precisa de limpeza.' },
           { h: 'Informe o bairro', p: 'E descreva brevemente o serviço.' },
           { h: 'Receba a proposta', p: 'Ou agende uma visita técnica, quando o serviço exigir.' },
         ] },
-      { tipo: 'claro', kicker: 'Dúvidas frequentes', h: 'O que nossos clientes <em>perguntam</em>',
+      { tipo: 'faq2', h: 'O que nossos clientes <em>perguntam</em>',
         itens: [
           { ico: 'i-loja', h: 'Formas de pagamento', p: 'Pix, dinheiro, cartão de débito ou de crédito (à vista ou parcelado) e boleto para empresas.' },
           { ico: 'i-proposta', h: 'Nota fiscal', p: 'Emitimos nota fiscal.' },
@@ -115,14 +115,14 @@ nota: Responde "por que confiar". Os textos de NR-35, IRATA e documentação sã
           { ico: 'i-agenda', h: 'Limpeza periódica', p: 'Semanal, quinzenal, mensal, trimestral ou semestral, conforme a necessidade de cada cliente.' },
           { ico: 'i-mapa', h: 'Região atendida', p: 'Curitiba e Região Metropolitana, com visita técnica presencial.' },
         ] },
-      { tipo: 'elogios', kicker: 'Quem já contratou', h: 'O que dizem <em>os clientes</em>',
+      { tipo: 'elogios2', h: 'O que dizem <em>os clientes</em>',
         itens: [
           { n: 'Lisye D.', t: 'Nossa, atendimento incrível! Meus vidros ficaram irreconhecíveis!' },
           { n: 'Maykon B.', cargo: 'Síndico profissional', t: 'Ótima empresa, me atenderam super bem. Pessoal e equipamentos qualificados.' },
           { n: 'Jose Miguel R.', t: 'Serviço 5 estrelas, os moços que vieram aqui são muito competentes e atenciosos.' },
         ],
         fonte: 'Avaliações reais do nosso perfil no Google, reproduzidas como foram escritas.' },
-      { tipo: 'fecho', foto: 'fecho-hora-azul-1920', pos: '50% 40%',
+      { tipo: 'fecho2', foto: 'fecho-hora-azul-1920', pos: '50% 40%',
         h: 'Envie a foto <em>e receba o orçamento</em>',
         p: 'Atendemos Curitiba e Região Metropolitana, com visita técnica quando o serviço exigir.' },
     ],

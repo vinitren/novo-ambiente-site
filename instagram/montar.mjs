@@ -69,6 +69,18 @@ const tipos = {
     <p class="selo${s.medio ? ' medio' : ''}">${s.medio ? s.selo.split(' · ').map((x) => `<span>${x}</span>`).join('') : s.selo}</p><h2>${s.h}</h2><p class="corpo">${s.p}</p>
     ${s.defs ? `<dl class="defs2">${s.defs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}${s.nota ? `<p class="nota">${s.nota}</p>` : ''}</div>`,
 
+  /* post 3: passos (a ordem é a informação: números grandes), perguntas em duas colunas, elogios em serifa */
+  passos2: (s) => `<div class="vidro passos2"><h2 class="t2">${s.h}</h2>
+    <ol>${s.itens.map((i, k) => `<li><span class="n">${k + 1}</span><div><h3>${i.h}</h3><p>${i.p}</p></div></li>`).join('')}</ol></div>`,
+
+  faq2: (s) => `<div class="faq2"><h2 class="t2">${s.h}</h2>
+    <dl>${s.itens.map((i) => `<div><dt>${i.h}</dt><dd>${i.p}</dd></div>`).join('')}</dl></div>`,
+
+  elogios2: (s) => `<div class="vidro elogios2"><h2 class="t2">${s.h}</h2>
+    <p class="estrelas2" aria-label="5 estrelas">${'<svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6.1 6.6.7-4.9 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6L2.6 9.4l6.6-.7z"/></svg>'.repeat(5)}</p>
+    ${s.itens.map((i) => `<blockquote><p>“${i.t}”</p><cite>${i.n}${i.cargo ? ` · ${i.cargo}` : ''}</cite></blockquote>`).join('')}
+    <p class="fonte2">${s.fonte}</p></div>`,
+
   fecho2: (s) => `<div class="foto"><img src="${img(s.foto)}" style="object-position:${s.pos || '50% 50%'}"></div><div class="veu"></div>
     <div class="fecho2"><h2>${s.h}</h2><p class="sub">${s.p}</p>
     <div class="fone">${ico('i-wa', 'ico wa')}<div><small>${s.cta || 'Orçamento pelo WhatsApp'}</small><strong>${WA}</strong></div></div>
@@ -81,7 +93,7 @@ const tipos = {
 };
 
 const pagina = (post) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${post.titulo}</title><style>${css}</style></head><body>${sprite}
-${post.slides.map((s, i) => `<section class="slide t-${s.tipo}${post.v2 ? ' v2' : ''}">${tipos[s.tipo](s, post)}${post.v2 ? marca(i + 1, post.slides.length).replace(/<span class="pag">.*?<\/span>/, '').replace('logo-branca', s.tipo === 'item2' ? 'logo-escura' : 'logo-branca') : s.tipo === 'claro' || s.tipo === 'elogios' ? marca(i + 1, post.slides.length).replace('logo-branca', 'logo-escura') : marca(i + 1, post.slides.length)}</section>`).join('\n')}
+${post.slides.map((s, i) => `<section class="slide t-${s.tipo}${post.v2 ? ' v2' : ''}">${tipos[s.tipo](s, post)}${post.v2 ? marca(i + 1, post.slides.length).replace(/<span class="pag">.*?<\/span>/, '').replace('logo-branca', ['item2', 'passos2', 'elogios2'].includes(s.tipo) ? 'logo-escura' : 'logo-branca') : s.tipo === 'claro' || s.tipo === 'elogios' ? marca(i + 1, post.slides.length).replace('logo-branca', 'logo-escura') : marca(i + 1, post.slides.length)}</section>`).join('\n')}
 </body></html>`;
 
 /* --so p1 monta só os posts cujo id começa assim (pra comparar um post sem mexer nos outros) */
