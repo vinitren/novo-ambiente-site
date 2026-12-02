@@ -6,3 +6,6 @@ node_modules/
 # logs de geracao de imagem
 *.log
 dist/
+
+# estado local do Wrangler (deploy no Cloudflare Pages)
+.wrangler/
