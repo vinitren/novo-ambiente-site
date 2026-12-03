@@ -7,6 +7,9 @@
    Celular: igual à home, a foto inteira na primeira tela e o painel logo abaixo. */
 .sv .entrada { min-height: min(100svh, 58rem); }
 .sv .entrada-foto img { object-position: var(--pos, 50% 50%); }
+/* 03/12: enquanto a foto nítida chega, a mesma cena borrada (a miniatura de 32 px que vem no HTML) no lugar do fundo
+   escuro. A foto é opaca e cobre o fundo quando chega: sem esmaecer, que atrasaria a primeira pintura */
+.entrada-foto { background: var(--mini, none) var(--pos, 50% 50%) / cover no-repeat; }
 @media (min-width: 62rem) {
   /* 15/11, pedido do Vinicius: o painel cobria a foto quase inteira. Agora título e painel moram na metade da
      estampa, um embaixo do outro, e a foto do serviço fica inteira na outra metade */
@@ -110,6 +113,7 @@
 .sv-home .entrada-foto img { object-position: var(--pos, 45% 30%); }
 @media (min-width: 62rem) {
   .eb-painel-home.sv-home .entrada-foto { transform: none; }
+  .sv-home .entrada-foto { background-image: var(--mini-larga, none); background-position: 72% 40%; }
   .sv-home .entrada-foto img { object-position: 72% 40%; }
   .sv-home .entrada { align-items: center; min-height: 100svh; }
   .sv-home .entrada-veu { background:

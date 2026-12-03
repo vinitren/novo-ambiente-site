@@ -20,11 +20,18 @@ const PRODUCAO = process.argv.includes('--producao');
    Ads, Meta, GA4 nem pra planilha. Serve pra testar no endereço de teste sem criar conversão falsa na conta deles */
 const TESTE = process.argv.includes('--teste');
 const VERSAO_AR = PRODUCAO || TESTE;
+/* 03/12: a prévia de link (WhatsApp, Facebook) busca a imagem no endereço do og:image. Na versão de teste ele aponta
+   pro endereço de teste: no domínio definitivo, antes da troca, ainda responde o site antigo (404) e o WhatsApp
+   caía no ícone */
+const ENDERECO = TESTE ? 'https://novo-ambiente.pages.dev' : DOMINIO;
 /* o mesmo contêiner do site antigo (lido em 30/11): conversão do Google Ads e Lead do Meta no clique de qualquer link
    com 5541997799646, a bolinha de WhatsApp com a janelinha que manda o lead pra planilha, GA4. Plano em
    trentini/clientes/Novo-Ambiente-Service/historico/2026-11-30-plano-da-troca.md */
 const GTM = 'GTM-NNCBMTPL';
-const gtmCabeca = `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>\n`;
+/* 03/12: o GTM entra depois que a página terminou de carregar. Medido no PageSpeed (celular): os 364 KB dele ocupavam
+   o celular por 0,67 s bem na hora de pintar a foto do topo (a foto chegava em 0,2 s e só aparecia 1 s depois). A
+   medição segue igual (visita, clique no WhatsApp, a bolinha deles), só começa 1 a 2 s depois */
+const gtmCabeca = `<script>addEventListener('load',function(){setTimeout(function(){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');},0);});</script>\n`;
 const gtmCorpo = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n`;
 const trava = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://d3eq1zq78ux3cv.cloudfront.net; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'none'">\n`;
 
@@ -53,6 +60,10 @@ const EMPRESA = {
   sameAs: ['https://www.instagram.com/novoambienteservice/'],
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Serviços de limpeza', itemListElement: SERVICOS.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.h1.replace(/<[^>]+>/g, ''), url: `${DOMINIO}/${s.slug}/` } })) },
 };
+/* 03/12: a miniatura (32 px, base64) da foto do topo vira o fundo dela: no celular aparece a cena borrada enquanto a
+   foto nítida chega, em vez do fundo escuro. Gerada por scripts/miniaturas.mjs */
+const MINI = JSON.parse(readFileSync(join(raiz, 'img', 'miniaturas.json'), 'utf8'));
+const mini = (...n) => ` style="${n.map((x, i) => `--mini${i ? '-larga' : ''}: url(${MINI[x]})`).join('; ')}"`;
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
 const semTag = (t) => t.replace(/<[^>]+>/g, '');
 
@@ -68,12 +79,16 @@ ${TESTE ? trava : ''}${VERSAO_AR ? gtmCabeca : ''}${PRODUCAO ? '' : '<meta name=
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Novo Ambiente Service">
-<meta property="og:url" content="${DOMINIO}${url}">
+<meta property="og:url" content="${ENDERECO}${url}">
 <meta property="og:title" content="${titulo.split(' | ')[0]}">
 <meta property="og:description" content="${descricao}">
-<meta property="og:image" content="${DOMINIO}/img/og.jpg">
+<meta property="og:image" content="${ENDERECO}/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão com luva passando o rodo numa fachada de vidro, com araucárias refletidas">
 <meta name="theme-color" content="#08192a">
-<link rel="icon" href="${p}img/icone-48.png" type="image/png">
+<link rel="icon" href="${p}img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="${p}img/icone-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="${p}img/icone-180.png">
 ${preload}
 <link rel="preload" as="font" type="font/woff2" href="${p}fonts/instrument-sans-latin.woff2" crossorigin>
@@ -207,7 +222,7 @@ const SUB_HOME = 'Do térreo às grandes alturas: limpeza especializada de vidro
 const INTRO_VIDROS = 'Atendemos locais de difícil acesso com técnicas de rapel e extensores, além da remoção de resíduos de obra em superfícies de vidro. Da sacada à pele de vidro de um prédio comercial, em Curitiba e na Região Metropolitana, com orçamento por foto ou visita técnica presencial.';
 const ALT_VITRINE = 'Técnico da Novo Ambiente, de costas, limpando com haste e rodo a vitrine de uma loja de roupas';
 const entradaHome = (p) => `<section class="entrada" aria-labelledby="t-entrada" style="--pos: 45% 30%">
-  <picture class="entrada-foto">
+  <picture class="entrada-foto"${mini('entrada-vitrine-750', 'entrada-vitrine-larga-1600')}>
     <source media="(max-width: 61.99rem)" srcset="${p}img/entrada-vitrine-750.webp 750w, ${p}img/entrada-vitrine-1080.webp 1024w, ${p}img/entrada-vitrine-1440.webp 1440w" sizes="100vw" width="1024" height="1536">
     <img src="${p}img/entrada-vitrine-larga-1600.webp" srcset="${p}img/entrada-vitrine-larga-1600.webp 1600w, ${p}img/entrada-vitrine-larga-2560.webp 2560w" sizes="100vw" width="2560" height="1429" alt="${ALT_VITRINE}" fetchpriority="high">
   </picture>
@@ -341,7 +356,7 @@ function servico(s) {
   return cabeca(p, { titulo: s.titulo, descricao: s.descricao, url: `/${s.slug}/`, classe: 'sv', preload, schemas: [servicoLd, trilhaLd, faqLd] })
     + topo(p, s.id) + `<main id="conteudo">
 <section class="entrada${s.foto.baixo ? ' foto-baixo' : ''}" aria-labelledby="t-entrada" style="--pos: ${s.foto.pos}">
-  <picture class="entrada-foto">
+  <picture class="entrada-foto"${MINI[s.foto.img] ? mini(s.foto.img) : ''}>
     <img src="${p}img/${s.foto.img}.webp"${grandes ? ` srcset="${fotoSet}" sizes="(min-width: 62rem) 50vw, 100vw"` : ''} width="1000" height="1250" alt="${s.foto.alt}" fetchpriority="high">
   </picture>
   <div class="entrada-veu"></div>
