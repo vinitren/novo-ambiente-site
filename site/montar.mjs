@@ -54,10 +54,13 @@ const rotas = (p) => Object.fromEntries([...SERVICOS.map((s) => [s.id, rota(p, s
 const EMPRESA = {
   '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': `${DOMINIO}/#empresa`, name: 'Novo Ambiente Service',
   description: 'Empresa de limpeza de vidros em Curitiba e Região Metropolitana: vidros em altura com rapel, fachadas de vidro, vitrines, vidros residenciais e pós-obra. Serviço pontual ou plano recorrente, com visita técnica presencial. Também limpeza de fachada, placa solar e piso.',
-  telephone: '+55 41 99779-9646', email: 'contato@novoambienteservice.com.br', url: `${DOMINIO}/`, image: `${DOMINIO}/img/og.jpg`, logo: `${DOMINIO}/img/logo.svg`,
+  telephone: '+55 41 99779-9646', email: 'contato@novoambienteservice.com.br', url: `${DOMINIO}/`, image: `${DOMINIO}/img/og.jpg`, logo: `${DOMINIO}/img/logo.png`,
   address: { '@type': 'PostalAddress', addressLocality: 'Curitiba', addressRegion: 'PR', addressCountry: 'BR' },
   areaServed: [{ '@type': 'City', name: 'Curitiba' }, { '@type': 'AdministrativeArea', name: 'Região Metropolitana de Curitiba' }],
-  sameAs: ['https://www.instagram.com/novoambienteservice/'],
+  /* 03/12: liga a ficha ao perfil do Google (cid do painel) e ao Facebook, os mesmos perfis que o Google lista;
+     horário igual ao do perfil (seg a sex 8h-17h, sábado e domingo fechado, lido no painel em 03/12). Logo em PNG */
+  sameAs: ['https://maps.google.com/?cid=13040285227780896508', 'https://www.instagram.com/novoambienteservice/', 'https://www.facebook.com/novoambienteservice'],
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' }],
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Serviços de limpeza', itemListElement: SERVICOS.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.h1.replace(/<[^>]+>/g, ''), url: `${DOMINIO}/${s.slug}/` } })) },
 };
 /* 03/12: a miniatura (32 px, base64) da foto do topo vira o fundo dela: no celular aparece a cena borrada enquanto a
