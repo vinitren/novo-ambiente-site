@@ -1,3 +1,11 @@
+# Webmail (05/12/2026): eles abrem o e-mail em novoambienteservice.com.br/roundcube/, no servidor antigo.
+# Com a raiz no site novo, esse caminho vai pro mesmo Roundcube em webmail. (nuvem laranja na Cloudflare,
+# certificado válido; sem a nuvem, o servidor antigo mostra o certificado de outro site nesse endereço).
+/roundcube      https://webmail.novoambienteservice.com.br/roundcube/  302
+/roundcube/*    https://webmail.novoambienteservice.com.br/roundcube/:splat  302
+/webmail        https://webmail.novoambienteservice.com.br/roundcube/  302
+/webmail/*      https://webmail.novoambienteservice.com.br/roundcube/  302
+
 # 301 do site antigo (WordPress) pro novo, 15/11/2026. Lista tirada do sitemap do site antigo
 # (trentini/clientes/Novo-Ambiente-Service/antes/sitemap-urls-15-11.txt).
 # Os endereços das 4 páginas e do contato são os mesmos de antes e não precisam de linha aqui.
