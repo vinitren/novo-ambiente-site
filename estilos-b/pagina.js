@@ -182,7 +182,8 @@
     prox.addEventListener('click', function () { lista.scrollBy({ left: passo(), behavior: suave }); });
     lista.addEventListener('scroll', confere, { passive: true });
     window.addEventListener('resize', confere);
-    confere();
+    /* 05/12: medir só depois da primeira pintura; na hora, o PageSpeed acusava 57 ms de reflow forçado */
+    requestAnimationFrame(function () { setTimeout(confere, 0); });
   });
 
   /* listas que se desenham quando aparecem: uma vez só */
