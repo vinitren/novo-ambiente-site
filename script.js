@@ -41,7 +41,9 @@
       feito = -1;
       posicionar();
     };
-    medir();
+    /* 05/12: a primeira medida espera a página pintar (ler offsetHeight logo de cara forçava um cálculo de
+       layout extra, 45 ms no PageSpeed do celular). No topo da página a logo já está no tamanho certo. */
+    requestAnimationFrame(function () { setTimeout(medir, 0); });
     window.addEventListener('scroll', function () {
       if (!agendado) { agendado = true; requestAnimationFrame(posicionar); }
     }, { passive: true });

@@ -181,7 +181,7 @@ ${planos.replace('<div class="ano">', '<div class="ano" data-anima>')}
     <h2 id="t-tambem" class="f-titulo">${T.tambem}</h2>
     <ul class="f-tambem-lista">
       ${tambem.map((s) => { const f = fotoTambem[s.id]; return `<li id="${s.id}"><a href="${wa(s.m)}" ${ext}>
-        <figure><img src="${p}img/${f.img}.webp" alt="${f.alt}" width="1000" height="1250" loading="lazy" decoding="async" style="object-position: ${f.pos}"></figure>
+        <figure><img src="${p}img/${f.img}.webp" srcset="${p}img/${f.img}-700.webp 700w, ${p}img/${f.img}.webp 1000w" sizes="(min-width: 62rem) 40vw, 90vw" alt="${f.alt}" width="1000" height="1250" loading="lazy" decoding="async" style="object-position: ${f.pos}"></figure>
         <span class="b-bolinha">${ico(s.ico)}</span>
         <h3>${s.h}</h3>
         <p>${s.p}</p>
@@ -240,7 +240,7 @@ const corpoGuia = (p) => {
       </nav>
       <div class="g-paineis">
         ${guia.map((s, i) => `<article class="g-painel${i === 0 ? ' ativa' : ''}" id="${s.id}" aria-labelledby="t-${s.id}">
-          <figure><img src="${p}img/${s.img}.webp" alt="${s.alt}" width="1000" height="1250" loading="lazy" decoding="async" style="object-position: ${s.pos}"></figure>
+          <figure><img src="${p}img/${s.img}.webp" srcset="${p}img/${s.img}-700.webp 700w, ${p}img/${s.img}.webp 1000w" sizes="(min-width: 62rem) 40vw, 90vw" alt="${s.alt}" width="1000" height="1250" loading="lazy" decoding="async" style="object-position: ${s.pos}"></figure>
           <div class="g-painel-texto">
             <span class="g-painel-grupo">${s.grupo}</span>
             <h3 id="t-${s.id}">${s.h}</h3>

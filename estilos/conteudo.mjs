@@ -119,7 +119,8 @@ export const planos = `
 `;
 
 /* pedaços que se repetem dentro dos estilos */
-export const imgServ = (s, p, sizes, cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="${p}img/${s.img}.webp" alt="${s.alt}" width="1000" height="1250" loading="lazy" decoding="async" style="object-position: ${s.pos}">`;
+/* 05/12: com a versão de 700 px (o celular baixava a de 1000 px pra um quadro de ~350 px) */
+export const imgServ = (s, p, sizes = '(min-width: 62rem) 40vw, 90vw', cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="${p}img/${s.img}.webp" srcset="${p}img/${s.img}-700.webp 700w, ${p}img/${s.img}.webp 1000w" sizes="${sizes}" alt="${s.alt}" width="1000" height="1250" loading="lazy" decoding="async" style="object-position: ${s.pos}">`;
 export const parFotos = (p) => [
   { src: 'vidro-sujo', alt: 'Fachada de vidro sem brilho, com poeira e manchas, antes da limpeza', cap: 'Antes' },
   { src: 'vidro-limpo', alt: 'A mesma fachada de vidro depois da limpeza, refletindo o céu e as araucárias', cap: 'Depois' },

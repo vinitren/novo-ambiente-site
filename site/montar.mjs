@@ -293,7 +293,7 @@ function servico(s) {
       ${s.tipos.map((t, i) => { const grande = i === 0 && !s.iguais; return `<li class="b-cartao b-servico${grande ? ' b-servico-grande' : ''}" style="--i: ${i}">
         <figure>${t.wide
           ? `<img class="largo" src="${p}img/${t.img}.webp" srcset="${p}img/${t.img}.webp 1000w, ${p}img/${t.img.replace('-1000', '-1600')}.webp 1600w" sizes="(min-width: 62rem) 50vw, 100vw" alt="${t.alt}" width="1000" height="563" loading="lazy" decoding="async" style="object-position: ${t.pos}">`
-          : `<img src="${p}img/${t.img}.webp" alt="${t.alt}" width="1000" height="1250" loading="lazy" decoding="async" style="object-position: ${t.pos}">`}</figure>
+          : `<img src="${p}img/${t.img}.webp" srcset="${p}img/${t.img}-700.webp 700w, ${p}img/${t.img}.webp 1000w" sizes="(min-width: 62rem) 40vw, 90vw" alt="${t.alt}" width="1000" height="1250" loading="lazy" decoding="async" style="object-position: ${t.pos}">`}</figure>
         <div class="b-servico-texto">
           <h3>${t.h}</h3>
           <p>${t.p}</p>
@@ -305,7 +305,7 @@ function servico(s) {
       ${s.icones.map((c, i) => `<li class="b-cartao" style="--i: ${i}"><span class="b-bolinha">${ico(c.ico)}</span><h3>${c.h}</h3><p>${c.p}</p></li>`).join('\n      ')}
     </ul>${s.completa ? `
     <div class="b-cartao b-servico b-servico-grande sv-completa">
-      <figure><img src="${p}img/${s.completa.img}.webp" alt="${s.completa.alt}" width="1000" height="1250" loading="lazy" decoding="async" style="object-position: ${s.completa.pos}"></figure>
+      <figure><img src="${p}img/${s.completa.img}.webp" srcset="${p}img/${s.completa.img}-700.webp 700w, ${p}img/${s.completa.img}.webp 1000w" sizes="(min-width: 62rem) 40vw, 90vw" alt="${s.completa.alt}" width="1000" height="1250" loading="lazy" decoding="async" style="object-position: ${s.completa.pos}"></figure>
       <div class="b-servico-texto">
         <h3>${s.completa.h}</h3>
         <p>${s.completa.p}</p>
@@ -517,6 +517,16 @@ function montar(destino, producao) {
     .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n');
   writeFileSync(join(destino, 'site.css'), css);
   const html = readdirSync(destino, { recursive: true }).filter((f) => String(f).endsWith('.html')).map((f) => String(f));
+  /* 05/12: na versão do ar o CSS vai dentro de cada página (<style>), sem a requisição do site.css segurando a
+     primeira pintura (170 ms no PageSpeed do celular). Os url() ganham o caminho até a raiz da página. */
+  if (VERSAO_AR) for (const f of html) {
+    const fundo = '../'.repeat(f.split(/[\\/]/).length - 1);
+    const dentro = css.replace(/url\("(img|fonts)\//g, `url("${fundo}$1/`);
+    const pagina = readFileSyncUtf(join(destino, f));
+    const nova = pagina.replace(/<link rel="stylesheet" href="(?:\.\.\/)*site\.css">/, () => `<style>${dentro}</style>`);
+    if (nova === pagina) throw new Error('site.css não achado em ' + f);
+    writeFileSync(join(destino, f), nova);
+  }
   const tudo = html.map((f) => readFileSyncUtf(join(destino, f))).join('\n') + readFileSyncUtf(join(raiz, 'estilos-b', 'pagina.css'));
   for (const f of readdirSync(join(raiz, 'img'))) {
     if (f.endsWith('.json')) continue;
