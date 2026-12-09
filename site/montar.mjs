@@ -95,6 +95,7 @@ ${TESTE ? trava : ''}${VERSAO_AR ? gtmCabeca : ''}${PRODUCAO ? '' : '<meta name=
 <meta name="theme-color" content="#08192a">
 <link rel="icon" href="${p}img/icone.svg" type="image/svg+xml">
 <link rel="icon" href="${p}img/icone-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="${p}img/icone-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="${p}img/icone-180.png">
 ${preload}
 <link rel="preload" as="font" type="font/woff2" href="${p}fonts/instrument-sans-latin.woff2" crossorigin>
@@ -498,6 +499,28 @@ function contato() {
 ` + rodape(p) + barra(MSG.topo) + '\n' + scripts(p);
 }
 
+/* 09/12: página de endereço inexistente. Sem ela a Cloudflare Pages devolvia a home com 200 em qualquer endereço
+   (inclusive /favicon.ico e endereços velhos do WordPress), e o Google guardava esses endereços como páginas válidas.
+   Com o 404.html, o que não existe responde 404 e sai do Google; o que existia de verdade tem 301 no _redirects.
+   Caminhos absolutos ('/'), porque ela é servida em qualquer profundidade. */
+function naoAchada() {
+  const p = '/';
+  return cabeca(p, { titulo: 'Página não encontrada | Novo Ambiente Service', descricao: 'Esta página não existe mais. Veja os serviços de limpeza de vidros, fachada, placa solar e piso da Novo Ambiente Service.', url: '/', classe: 'ct', preload: '' })
+    .replace(/<link rel="canonical"[^>]*>\n/, '').replace('<title>', '<meta name="robots" content="noindex">\n<title>')
+    + topo(p, 'inicio') + `<main id="conteudo">
+<section class="entrada" aria-labelledby="t-entrada">
+  <div class="wrap entrada-texto eb-entrada">
+    <div class="eb-titulo">
+      <h1 id="t-entrada">Esta página não existe mais</h1>
+      <p>O site da Novo Ambiente Service mudou. Veja os serviços no início ou fale com a gente pelo WhatsApp.</p>
+      <p><a href="/">Ir para o início</a> · <a href="${wa(MSG.topo)}" ${ext}>Falar no WhatsApp</a></p>
+    </div>
+  </div>
+</section>
+</main>
+` + rodape(p) + barra(MSG.topo) + '\n' + scripts(p);
+}
+
 /* ---------------------------------------------------------------- saída */
 function montar(destino, producao) {
   rmSync(destino, { recursive: true, force: true });
@@ -506,6 +529,7 @@ function montar(destino, producao) {
   for (const s of SERVICOS) { mkdirSync(join(destino, s.slug), { recursive: true }); writeFileSync(join(destino, s.slug, 'index.html'), servico(s)); }
   mkdirSync(join(destino, 'contato'), { recursive: true });
   writeFileSync(join(destino, 'contato', 'index.html'), contato());
+  writeFileSync(join(destino, '404.html'), naoAchada());
   /* os arquivos de apoio, na mesma estrutura do repositório (os url() dos CSS contam com ela) */
   for (const d of ['img', 'fonts', 'estilos', 'estilos-b', 'site']) mkdirSync(join(destino, d), { recursive: true });
   cpSync(join(raiz, 'fonts'), join(destino, 'fonts'), { recursive: true });
@@ -523,10 +547,10 @@ function montar(destino, producao) {
   /* 05/12: na versão do ar o CSS vai dentro de cada página (<style>), sem a requisição do site.css segurando a
      primeira pintura (170 ms no PageSpeed do celular). Os url() ganham o caminho até a raiz da página. */
   if (VERSAO_AR) for (const f of html) {
-    const fundo = '../'.repeat(f.split(/[\\/]/).length - 1);
+    const fundo = f === '404.html' ? '/' : '../'.repeat(f.split(/[\\/]/).length - 1);
     const dentro = css.replace(/url\("(img|fonts)\//g, `url("${fundo}$1/`);
     const pagina = readFileSyncUtf(join(destino, f));
-    const nova = pagina.replace(/<link rel="stylesheet" href="(?:\.\.\/)*site\.css">/, () => `<style>${dentro}</style>`);
+    const nova = pagina.replace(/<link rel="stylesheet" href="\/?(?:\.\.\/)*site\.css">/, () => `<style>${dentro}</style>`);
     if (nova === pagina) throw new Error('site.css não achado em ' + f);
     writeFileSync(join(destino, f), nova);
   }

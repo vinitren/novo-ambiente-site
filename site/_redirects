@@ -20,6 +20,8 @@
 /limpeza-para-residencia/*  /  301
 /limpeza-para-industria/*   /  301
 /limpeza-de-alto-padrao/*   /  301
+/limpeza-de-alto-padrao-em-curitiba/*  /  301
+/limpeza-de-alto-padrao-em-curitiba    /  301
 /limpeza-de-carpete/*       /  301
 /limpeza-industrial/*       /  301
 /quem-somos/*               /  301
@@ -33,3 +35,6 @@
 /x-:n/*                     /  301
 /wp-sitemap.xml             /sitemap.xml  301
 /sitemap_index.xml          /sitemap.xml  301
+
+# 09/12: o Google e os navegadores pedem /favicon.ico; antes caía na home (HTML). Agora vai pro ícone de verdade.
+/favicon.ico                /img/icone-48.png  301
