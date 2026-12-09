@@ -56,7 +56,10 @@ const EMPRESA = {
   description: 'Empresa de limpeza de vidros em Curitiba e Região Metropolitana: vidros em altura com rapel, fachadas de vidro, vitrines, vidros residenciais e pós-obra. Serviço pontual ou plano recorrente, com visita técnica presencial. Também limpeza de fachada, placa solar e piso.',
   telephone: '+55 41 99779-9646', email: 'contato@novoambienteservice.com.br', url: `${DOMINIO}/`, image: `${DOMINIO}/img/og.jpg`, logo: `${DOMINIO}/img/logo.png`,
   address: { '@type': 'PostalAddress', addressLocality: 'Curitiba', addressRegion: 'PR', addressCountry: 'BR' },
-  areaServed: [{ '@type': 'City', name: 'Curitiba' }, { '@type': 'AdministrativeArea', name: 'Região Metropolitana de Curitiba' }],
+  /* 08/12: as 12 cidades que eles atendem (confirmadas em 05/12), as mesmas da área de atendimento do perfil do Google */
+  areaServed: ['Curitiba', 'São José dos Pinhais', 'Pinhais', 'Colombo', 'Araucária', 'Campo Largo', 'Fazenda Rio Grande', 'Almirante Tamandaré',
+    'Piraquara', 'Quatro Barras', 'Campina Grande do Sul', 'Campo Magro'].map(name => ({ '@type': 'City', name }))
+    .concat({ '@type': 'AdministrativeArea', name: 'Região Metropolitana de Curitiba' }),
   /* 03/12: liga a ficha ao perfil do Google (cid do painel) e ao Facebook, os mesmos perfis que o Google lista;
      horário igual ao do perfil (seg a sex 8h-17h, sábado e domingo fechado, lido no painel em 03/12). Logo em PNG */
   sameAs: ['https://maps.google.com/?cid=13040285227780896508', 'https://www.instagram.com/novoambienteservice/', 'https://www.facebook.com/novoambienteservice'],
